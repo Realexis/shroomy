@@ -1,49 +1,8 @@
 {
- "generated_utc": "2026-11-30T05:52+00:00",
+ "generated_utc": "2026-11-30T10:51+00:00",
  "weather_run": "2026-11-30",
  "model": "ecmwf_ifs",
- "days": [
-  {
-   "offset": 0,
-   "date": "2026-11-30",
-   "confidence": "high"
-  },
-  {
-   "offset": 1,
-   "date": "2026-12-01",
-   "confidence": "high"
-  },
-  {
-   "offset": 2,
-   "date": "2026-12-02",
-   "confidence": "high"
-  },
-  {
-   "offset": 3,
-   "date": "2026-12-03",
-   "confidence": "medium"
-  },
-  {
-   "offset": 4,
-   "date": "2026-12-04",
-   "confidence": "medium"
-  },
-  {
-   "offset": 5,
-   "date": "2026-12-05",
-   "confidence": "low"
-  },
-  {
-   "offset": 6,
-   "date": "2026-12-06",
-   "confidence": "low"
-  },
-  {
-   "offset": 7,
-   "date": "2026-12-07",
-   "confidence": "low"
-  }
- ],
+ "weather_source": "own: Open-Meteo, same model and points as live",
  "rain_days": [
   "2026-11-01",
   "2026-11-02",
@@ -83,45 +42,81 @@
   "2026-12-06",
   "2026-12-07"
  ],
- "public_hexagon_resolution": 7,
- "clock": {
-  "opens": 18,
-  "later_opens": 2,
-  "closes": 20,
-  "counted_from": "2026-10-12",
-  "soak_mm": 20
- },
- "weights": {
-  "rain_total": 0.2,
-  "rain_pulse": 0.15,
-  "temperature": 0.25,
-  "soil_moisture": 0.15,
-  "season_altitude": 0.15,
-  "shade": 0.1
- },
- "season_share": 15.0,
- "water_gate": {
-  "enabled": true,
-  "full_at_mm": 20,
-  "days": 30
- },
- "general_map_trees": [
-  1,
-  2,
-  3
+ "safety": "Conditions only. Never eat a wild mushroom based on this map, an app or an AI.",
+ "staging": true,
+ "days": [
+  {
+   "offset": 0,
+   "date": "2026-11-30",
+   "confidence": "high"
+  },
+  {
+   "offset": 1,
+   "date": "2026-12-01",
+   "confidence": "high"
+  }
  ],
+ "weights": {
+  "forest": 0.6667,
+  "temperature": 0.3333,
+  "season_altitude": 0.5,
+  "first_rain": 0.5,
+  "shade": 0.0
+ },
+ "score": {
+  "name": "forest x weather",
+  "formula": "100 x WHERE x (0.5 + 0.5 x WHEN)",
+  "where_parts": [
+   "forest",
+   "temperature"
+  ],
+  "when_parts": [
+   "season_altitude",
+   "first_rain"
+  ],
+  "where_weights": {
+   "temperature": 0.25,
+   "tree_cover": 0.1,
+   "mixed": 0.4
+  },
+  "tree_cover_ramp": [
+   0.1,
+   0.6
+  ],
+  "mixed_ramp": [
+   0.0,
+   0.4
+  ],
+  "temperature_band": [
+   1,
+   4,
+   10,
+   16
+  ],
+  "trees": "Canopy Atlas tree mix 2025 (10 m, Sentinel-2)"
+ },
+ "first_rain": {
+  "mm": 15,
+  "days": 3,
+  "wait": 7,
+  "full_from": 14,
+  "full_to": 75,
+  "fade": 30,
+  "season_starts": "09-01",
+  "troodos": {
+   "date": "2026-10-01",
+   "squares": 3578,
+   "share_with_rain": 1.0
+  },
+  "backfill_until": "2026-10-30",
+  "live_from": "2026-10-31",
+  "counted_from": "2026-09-01"
+ },
  "credits": [
   {
    "name": "Copernicus DEM GLO-30",
    "credit": "\u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
    "licence": "Copernicus DEM licence (free, attribution required)",
-   "status": "verified",
-   "use": ""
-  },
-  {
-   "name": "Copernicus HRL Forest Type 2018 (10 m)",
-   "credit": "\u00a9 European Union, Copernicus Land Monitoring Service 2018, European Environment Agency (EEA)",
-   "licence": "Copernicus full, free and open data policy (Regulation (EU) 2021/696)",
    "status": "verified",
    "use": ""
   },
@@ -138,13 +133,6 @@
    "licence": "CC BY 4.0",
    "status": "to_verify",
    "use": ""
-  },
-  {
-   "name": "Geology of Cyprus \u2014 Geologic Units (Geological Survey Department, via DLS INSPIRE)",
-   "credit": "Geological Survey Department, Republic of Cyprus (via Department of Lands and Surveys INSPIRE services)",
-   "licence": "Licence being confirmed with the Department of Lands and Surveys",
-   "status": "to_verify",
-   "use": "Used only inside the model to find the golden oak zone. The rock map itself is not published."
   },
   {
    "name": "Open-Meteo Forecast API",
@@ -180,7 +168,102 @@
    "licence": "CC BY 4.0 (EFFIS data licence page, https://forest-fire.emergency.copernicus.eu/about-effis/data-license, read 2026-11-13). Credit required and changes must be indicated.",
    "status": "verified",
    "use": "Forest burned since the 2018 forest map stops counting as habitat; recent burns count for morels."
+  },
+  {
+   "name": "ShroomyMap tree mix of Cyprus, 2025 (our own map, made with Canopy Atlas)",
+   "credit": "Likely tree mix (pine and other trees) and tree cover for every 10 m of Cyprus, read from how the forest changes through the 2025 seasons in satellite images. Used as a 250 m summary.",
+   "licence": "Made by ShroomyMap from the open sources below",
+   "status": "verified",
+   "use": "Which 250 m squares count as forest (15%+ tree cover, on land), and the score's forest part: how much of each square is under trees, and how much of it is not pine."
+  },
+  {
+   "name": "Copernicus Sentinel-2 (ESA), 2025",
+   "credit": "Contains modified Copernicus Sentinel data 2025.",
+   "licence": "Copernicus full, free and open data policy",
+   "status": "verified",
+   "use": "Monthly satellite images of 2025, the main input of our tree map."
+  },
+  {
+   "name": "Copernicus Land Monitoring Service, High Resolution Layers 2024",
+   "credit": "\u00a9 European Union, Copernicus Land Monitoring Service 2024, European Environment Agency (EEA).",
+   "licence": "Free and open with attribution",
+   "status": "verified",
+   "use": "Tree cover density, leaf type, forest type, trees outside forests and crop types: inputs of our tree map."
+  },
+  {
+   "name": "Meta and WRI High Resolution Canopy Height Maps v2",
+   "credit": "Meta and World Resources Institute (WRI) 2026, Version 2 High Resolution Canopy Height Maps (CHMv2); source imagery \u00a9 2016 Vantor.",
+   "licence": "CC BY 4.0",
+   "status": "verified",
+   "use": "Tree height (imagery 2018-2019): half of our tree map's tree cover."
+  },
+  {
+   "name": "GBIF tree records, Cyprus (to November 2026)",
+   "credit": "GBIF.org occurrence data, accessed 2026-11 (CC0 and CC BY records; three summary curves, for pine height, lowland oak and golden oak, also used CC BY-NC records).",
+   "licence": "Each dataset keeps its own licence (CC0, CC BY or CC BY-NC)",
+   "status": "verified",
+   "use": "Tree records that help name the tree groups in our tree map. No record is shown on the map."
   }
  ],
- "safety": "Conditions only. Never eat a wild mushroom based on this map, an app or an AI."
+ "history": {
+  "dates": [
+   "2025-12-01",
+   "2025-12-15",
+   "2025-12-29",
+   "2026-01-12",
+   "2026-01-26",
+   "2026-02-09",
+   "2026-02-23",
+   "2026-03-09",
+   "2026-03-23",
+   "2026-04-06",
+   "2026-04-20",
+   "2026-05-04",
+   "2026-05-18",
+   "2026-06-01",
+   "2026-06-15",
+   "2026-06-29",
+   "2026-07-13",
+   "2026-07-27",
+   "2026-08-10",
+   "2026-08-24",
+   "2026-09-07",
+   "2026-09-21",
+   "2026-10-05",
+   "2026-10-19",
+   "2026-11-02",
+   "2026-11-16",
+   "2026-11-30"
+  ],
+  "island": [
+   33.7,
+   47.9,
+   60.8,
+   55.9,
+   61.1,
+   54.0,
+   54.7,
+   46.1,
+   38.3,
+   34.9,
+   25.2,
+   21.6,
+   18.2,
+   18.1,
+   18.0,
+   18.0,
+   18.0,
+   18.0,
+   18.0,
+   18.0,
+   22.6,
+   22.6,
+   25.7,
+   36.1,
+   40.4,
+   45.3,
+   48.3
+  ],
+  "step_days": 14
+ }
 }

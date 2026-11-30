@@ -9,9 +9,9 @@
   <link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <script type="module" crossorigin src="./assets/about-BCJJHsAo.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/lang-Bu5yqur3.js">
-  <link rel="stylesheet" crossorigin href="./assets/lang-KYAJsBeA.css">
+  <script type="module" crossorigin src="./assets/about-C5Q2BVoH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lang-BBAe5Yz8.js">
+  <link rel="stylesheet" crossorigin href="./assets/lang-D04XziWs.css">
 </head>
 <body>
   <div class="about-top">
@@ -19,7 +19,7 @@
       <a class="brand" href="./" aria-label="ShroomyMap, back to the map">
         <span class="brand-logo" aria-hidden="true"></span>
         <span class="brand-text">
-          <span class="brand-sub">← Back to the map</span></span>
+          <span class="brand-sub">← Back</span></span>
       </a>
       <button class="sos" type="button" data-emergency aria-haspopup="dialog" aria-label="Poisoning emergency: 112 and 1401">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>
@@ -33,49 +33,32 @@
 
   <main class="page">
     <h1>About this map</h1>
-    <p><strong>Beta.</strong> ShroomyMap is a work in progress. Things may change, and some numbers are still being checked.</p>
+    <p><strong>Beta.</strong> ShroomyMap is a work in progress. Some numbers are still being checked.</p>
 
     <h2>What it shows</h2>
-    <p>The map shows <b>growing conditions</b> in the forests of Cyprus, <b>today</b>.
-      It colours each forest square of 250 m from poor to very good.</p>
-    <p>It <b>never</b> shows where mushrooms are. It never tells you what a mushroom is.
-      It never says a mushroom can be eaten.</p>
-    <p>Double tap to zoom in. Close up, the forest shows <b>shade in 50 m squares</b>: cool slopes,
-      valley bottoms and little autumn sun. Tap a square to see its growing conditions.</p>
-    <p>Nature reserves are <b>closed</b> to picking. They are grey with lines and always score 0.</p>
+    <p><b>Growing conditions</b> in the forests of Cyprus, <b>today</b>. Each 250 m forest square is coloured from poor to very good.</p>
+    <p>It <b>never</b> shows where mushrooms are, what a mushroom is, or whether it can be eaten.</p>
+    <p>Tap a square to see why it scored what it did. Nature reserves are <b>closed</b> to picking: they're grey with lines and always score 0.</p>
+    <p>Close up, shady slopes and valleys score a bit higher.</p>
 
-    <h2>What goes into the score</h2>
-    <p>Three things matter most.</p>
+    <h2>How it works</h2>
+    <p><b>The forest tells us where. The weather tells us when.</b></p>
     <ul>
-      <li><b>Trees.</b> Our mushrooms grow with partner trees: pine and golden oak. No partner tree, no score.</li>
-      <li><b>Recent rain.</b> The ground needs a good soaking. A big rain 1 to 3 weeks ago helps most.</li>
-      <li><b>Temperature.</b> Mild days are best. Too hot or too cold, and the score drops.</li>
+      <li><b>Where:</b> dense forest where pine is mixed with other trees, at the right height for the month.</li>
+      <li><b>When:</b> the first good autumn rain (15 mm or more in 3 days) switches the season on. Mushrooms usually follow 1–3 weeks later, and the season lasts about 3 months.</li>
     </ul>
-    <p>Wet soil, the right month for the height, and shade add a little more.
-      Tap the rating word on a square to see every part.</p>
-    <p>The <b>mushroom clock</b> counts the days since the last soaking rain.
-      It tells you if the fruiting window is open.</p>
+    <p>We tested this against real finds from past years, and it beat our old score.</p>
 
-    <h2>Where the data comes from</h2>
-    <ul>
-      <li><b>Weather:</b> Open-Meteo, a free weather service.</li>
-      <li><b>Trees:</b> the Copernicus forest map of Europe, from 2018.</li>
-      <li><b>Heights and slopes:</b> the Copernicus height map of Europe.</li>
-      <li><b>Golden oak zone:</b> the rock map of the Geological Survey Department of Cyprus.</li>
-      <li><b>Burned forest:</b> EFFIS satellite fire maps, since 2018.</li>
-      <li><b>Nature reserves:</b> the European list of protected areas (EEA).</li>
-      <li><b>Roads, tracks and the base map:</b> OpenStreetMap.</li>
-      <li><b>Mushroom photos:</b> iNaturalist. Each photo shows its author and licence.</li>
-      <li><b>Public records on the mushroom cards:</b> GBIF and iNaturalist (counts and links only).</li>
-    </ul>
-    <p class="tag">Weather update used: <span id="run">…</span></p>
+    <h2>Our own tree map</h2>
+    <p>We made <b>our own tree map of Cyprus</b> from a year of satellite images. It reads the <b>likely tree mix</b> from how the forest changes through the seasons.</p>
+    <p>It's a best guess. It gets the main tree group right about 8 times in 10 and pine almost always, but it can't tell oak apart from other broadleaf trees.</p>
 
     <h2>The honest limits</h2>
     <ul>
-      <li><b>The weather is coarse.</b> Each weather square is about 9 km wide.
-        Rain in the mountains can be very different a few kilometres away.</li>
-      <li><b>The trees are from a 2018 map.</b> Forests change. Some trees may be gone, or new.</li>
-      <li><b>A good square can still be empty.</b> Good conditions do not mean mushrooms are there.</li>
+      <li><b>Conditions only.</b> A good square can still be empty.</li>
+      <li><b>Finds follow people.</b> Our test finds sit near paths and villages, so the tests are a guide, not proof.</li>
+      <li><b>Rain is coarse.</b> The weather model works in about 9 km squares, so mountain rain can differ a few km away.</li>
+      <li><b>Trees change.</b> New fires or clearings can make the tree map out of date.</li>
     </ul>
     <p>Use the map to choose <b>where and when to look</b>. Never to decide <b>what to pick</b>.</p>
 
@@ -103,7 +86,21 @@
       <p class="tag">The counter is <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>. It does not keep your IP address.</p>
     </section>
 
-    <h2>Full credits and licences</h2>
+    <h2>Where the data comes from</h2>
+    <ul>
+      <li><b>Weather:</b> Open-Meteo, a free weather service.</li>
+      <li><b>Forest squares, tree mix and tree cover:</b> our own tree map (2025), made from Copernicus Sentinel-2
+        satellite images, Copernicus land maps of 2024, Meta and WRI tree-height maps, and public GBIF tree records.</li>
+      <li><b>Heights and slopes:</b> the Copernicus height map of Europe.</li>
+      <li><b>Burned forest:</b> EFFIS satellite fire maps, since 2018.</li>
+      <li><b>Nature reserves:</b> the European list of protected areas (EEA).</li>
+      <li><b>Roads, tracks and the base map:</b> OpenStreetMap.</li>
+      <li><b>Mushroom photos:</b> iNaturalist. Each photo shows its author and licence.</li>
+      <li><b>Public records on the mushroom cards:</b> GBIF and iNaturalist (counts and links only).</li>
+    </ul>
+    <p class="tag">Weather update used: <span id="run">…</span></p>
+
+    <h2 id="full-credits">Full credits and licences</h2>
     <details>
       <summary>Show the exact credit for each source</summary>
       <div id="credits"><p>Loading…</p></div>
